@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "code": "LIT-001",
+  "category": "LIT",
+  "prefix": "+",
+  "alias": "neon_contraluz",
+  "name": "Neon Rim Backlight & Rain",
+  "description": "High-contrast nocturnal lighting with crisp teal rim backlighting catching rain droplets and mist, balanced by warm amber practical fill light from nearby shop windows.",
+  "avoid": "flat frontal lighting, washed-out overexposure",
+  "audio_notes": "",
+  "tags": ["high_contrast", "nocturnal", "volumetric"],
+  "references": [],
+  "created_at": "2026-12-09T15:20:00Z",
+  "updated_at": "2026-12-09T15:20:00Z"
+}

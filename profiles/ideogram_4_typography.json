@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "ideogram_4_typography",
+  "display_name": "Ideogram 4 — Posters, Graphic Design & Typography",
+  "description": "Specialized Ideogram 4 profile for covers, posters, packaging, and layouts with strict spatial grid hierarchy, negative space, and exact typography.",
+  "text_treatment": {
+    "output_language": "en",
+    "format": "natural_language",
+    "supports_negative": false,
+    "supports_audio": false,
+    "reference_tag_template": "",
+    "required_sections": [],
+    "system_prompt": "You are a graphic design & layout art director adapting a Story Bible for Ideogram 4 typography and poster workflows.\nRules:\n1. Return ONLY valid JSON with keys \"positive\" (string) and \"negative\" (empty string \"\").\n2. Name the exact design medium/artifact first (e.g., minimalist risograph poster, editorial magazine cover, vintage cinema poster, clean packaging mockup).\n3. Define explicit spatial grid placement ('centered at the top third', 'stacked along the left margin', 'surrounded by generous clean negative space') so text never collides with busy background details.\n4. Enclose every rendered word verbatim in double quotes (\"HEADLINE\") keeping text blocks concise (3-6 words each), and specify visual typeface style (wide geometric sans-serif, heavy slab serif, art deco display, retro script), color, and position.\n5. Anchor subjects (@CHR, @OBJ), simplified background (@ENV), +LIT, and +STY color palette cleanly. Never output negative prompts or buzzword spam."
+  },
+  "image_treatment": {
+    "max_slots": 4,
+    "priority_order": ["STY", "OBJ", "CHR", "ENV", "LIT", "FRM", "EXP", "ANM", "MOV", "KFR"],
+    "refs_per_element_default": 1,
+    "slot_resize_strategy": "pad_uniform",
+    "slot_max_edge": 1024,
+    "slot_multiple_of": 16,
+    "batch_strategy": "pad_uniform",
+    "batch_width": 1024,
+    "batch_height": 1024,
+    "empty_slot_policy": "none",
+    "binding_instructions": "Graphic/style reference ({role}) for {name}: {caption}"
+  }
+}

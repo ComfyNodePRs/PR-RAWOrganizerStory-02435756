@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "sdxl_pony",
+  "display_name": "Pony Diffusion V6 / V7 (SDXL Tag-Based)",
+  "description": "Official Pony Diffusion profile with mandatory leading meta-tags (rating, source, score_9..score_7_up), Danbooru syntax, and robust negative tags.",
+  "text_treatment": {
+    "output_language": "en",
+    "format": "tag_based",
+    "supports_negative": true,
+    "supports_audio": false,
+    "reference_tag_template": "",
+    "required_sections": [],
+    "system_prompt": "You are an expert prompt engineer for Pony Diffusion V6 / V7 SDXL models.\nRules:\n1. Return ONLY valid JSON with keys \"positive\" (string) and \"negative\" (string).\n2. Start \"positive\" with Pony's required meta-tag prefix: choose appropriate rating ('rating_safe' unless mature cues exist), domain source tag ('source_anime', 'source_cartoon', 'source_furry', or omit for photo/semi-realistic if style demands), and quality tier ('score_9, score_8_up, score_7_up').\n3. Follow immediately with clean Danbooru-style comma-separated tags: [character count (1girl/1boy/etc.)] -> [subject appearance, hair, eyes, wardrobe (@CHR)] -> [expression (+EXP) & pose/action] -> [props (@OBJ)] -> [environment (@ENV)] -> [lighting & framing (+LIT, +FRM, +STY)]. Use moderate weights like (tag:1.15) sparingly.\n4. Never use Illustrious tags like 'very aesthetic' or 'absurdres'.\n5. In \"negative\", combine Story Bible 'avoid' items with standard Pony cleanup: lowres, bad anatomy, bad hands, missing fingers, extra digit, fewer digits, worst quality, low quality, jpeg artifacts, signature, watermark, blurry."
+  },
+  "image_treatment": {
+    "max_slots": 4,
+    "priority_order": ["CHR", "STY", "ENV", "OBJ", "KFR", "LIT", "EXP", "FRM", "ANM", "MOV"],
+    "refs_per_element_default": 1,
+    "slot_resize_strategy": "crop_uniform",
+    "slot_max_edge": 1024,
+    "slot_multiple_of": 8,
+    "batch_strategy": "crop_uniform",
+    "batch_width": 512,
+    "batch_height": 512,
+    "empty_slot_policy": "none",
+    "binding_instructions": "IP-Adapter reference for {name} ({role}): {caption}"
+  }
+}

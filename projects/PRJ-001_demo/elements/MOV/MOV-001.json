@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "code": "MOV-001",
+  "category": "MOV",
+  "prefix": "+",
+  "alias": "dolly_lateral",
+  "name": "Slow Lateral Tracking Dolly",
+  "description": "Smooth slow lateral tracking dolly camera gliding alongside the subject at steady pace, with subtle organic handheld micro-breathing.",
+  "avoid": "abrupt whip pans, chaotic shaky cam",
+  "audio_notes": "",
+  "tags": ["camera", "tracking", "slow"],
+  "references": [],
+  "created_at": "2026-12-09T15:20:00Z",
+  "updated_at": "2026-12-09T15:20:00Z"
+}

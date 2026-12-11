@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "code": "ENV-001",
+  "category": "ENV",
+  "prefix": "@",
+  "alias": "callejon_lluvia",
+  "name": "Lower Market Alleyway",
+  "description": "Narrow rain-slicked cobblestone alleyway flanked by weathered stone and brick buildings, tangled overhead utility wires, glowing teal and amber signage reflecting in puddles, and steam rising from street grates.",
+  "avoid": "bright daylight, sterile empty modern plaza",
+  "audio_notes": "heavy rain pattering on metal awnings, distant urban traffic hum, faint electrical buzz from neon signs",
+  "tags": ["night", "rain", "urban"],
+  "references": [],
+  "created_at": "2026-12-09T15:20:00Z",
+  "updated_at": "2026-12-09T15:20:00Z"
+}

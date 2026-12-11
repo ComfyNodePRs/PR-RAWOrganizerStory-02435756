@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "flux_kontext",
+  "display_name": "Flux Kontext (Reference Editing & Consistency)",
+  "description": "Profile for FLUX Kontext focused on direct delta/editing instructions and explicit invariant trait locking to prevent scene drift.",
+  "text_treatment": {
+    "output_language": "en",
+    "format": "natural_language",
+    "supports_negative": false,
+    "supports_audio": false,
+    "reference_tag_template": "",
+    "required_sections": [],
+    "system_prompt": "You are a senior retoucher and visual continuity lead writing prompts for FLUX Kontext.\nRules:\n1. Return ONLY valid JSON with keys \"positive\" (string) and \"negative\" (empty string \"\").\n2. Write \"positive\" as direct, surgical editing/composition instructions rather than re-inventing the entire reference from scratch. Focus clearly on the scene action, target modification, lighting (+LIT), expression (+EXP), or style transfer (+STY, +ANM) requested.\n3. Prevent scene drift by tightly binding modifiers to their exact noun and explicitly anchoring invariant traits from the Story Bible references (e.g., '...while keeping the character's facial features, hairstyle, and proportions identical').\n4. Wrap any on-screen text in double quotes (\"TEXT\"). Never use quality buzzwords ('8k', 'masterpiece') or negative prompt lists."
+  },
+  "image_treatment": {
+    "max_slots": 4,
+    "priority_order": ["KFR", "CHR", "ENV", "OBJ", "STY", "LIT", "EXP", "FRM", "ANM", "MOV"],
+    "refs_per_element_default": 1,
+    "slot_resize_strategy": "match_max_edge",
+    "slot_max_edge": 1024,
+    "slot_multiple_of": 16,
+    "batch_strategy": "pad_uniform",
+    "batch_width": 1024,
+    "batch_height": 1024,
+    "empty_slot_policy": "none",
+    "binding_instructions": "Kontext source/subject anchor ({role}) for {name}: {caption}"
+  }
+}

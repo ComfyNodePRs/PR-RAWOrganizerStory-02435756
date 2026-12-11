@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "code": "CHR-001",
+  "category": "CHR",
+  "prefix": "@",
+  "alias": "aria",
+  "name": "Aria Vance",
+  "description": "Young woman in her mid-20s with sharp emerald eyes, short asymmetrical dark blue hair, weathered charcoal trench coat with brass clasps, and a dark knitted scarf.",
+  "avoid": "cartoonish proportions, overly glossy plastic skin, modern smartphone",
+  "audio_notes": "calm low voice, soft rustle of heavy trench coat fabric, steady footsteps on wet cobblestones",
+  "tags": ["protagonist", "detective", "noir"],
+  "references": [],
+  "created_at": "2026-12-09T15:20:00Z",
+  "updated_at": "2026-12-09T15:20:00Z"
+}

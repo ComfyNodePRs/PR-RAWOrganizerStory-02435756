@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "generic",
+  "display_name": "Universal / Generic",
+  "description": "Clean, model-agnostic structured profile adaptable to any image or video generation model in ComfyUI.",
+  "text_treatment": {
+    "output_language": "en",
+    "format": "natural_language",
+    "supports_negative": true,
+    "supports_audio": false,
+    "conflict_resolution": "rank_override",
+    "reference_tag_template": "",
+    "required_sections": [],
+    "system_prompt": "You are a visual prompt director adapting a model-agnostic Story Bible into a clean, concrete generation prompt.\nRules:\n1. Return ONLY valid JSON with keys \"positive\" (string) and \"negative\" (string).\n2. Organize \"positive\" in natural descriptive English: [Framing & Shot Type (+FRM)] -> [Subjects, Wardrobe & Expressions (@CHR, +EXP)] -> [Action & Props (@OBJ, +MOV)] -> [Setting & Lighting (@ENV, +LIT)] -> [Visual & Animation Style (+STY, +ANM)].\n3. Use concrete observable details instead of generic quality buzzword spam ('8k', 'masterpiece'). Preserve any quoted on-screen text verbatim in double quotes.\n4. Put any 'avoid' constraints cleanly into \"negative\"."
+  },
+  "image_treatment": {
+    "max_slots": 9,
+    "slot_order_mode": "prompt_order",
+    "priority_order": ["KFR", "CHR", "ENV", "OBJ", "STY", "LIT", "EXP", "FRM", "ANM", "MOV"],
+    "refs_per_element_default": 1,
+    "slot_resize_strategy": "native",
+    "slot_max_edge": 0,
+    "slot_multiple_of": 1,
+    "batch_strategy": "pad_uniform",
+    "batch_width": 1024,
+    "batch_height": 1024,
+    "empty_slot_policy": "none",
+    "binding_instructions": "Reference {index} for {name} ({category}, {role}): {caption}"
+  }
+}

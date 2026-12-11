@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "minimax_h3_t2v_i2v",
+  "display_name": "MiniMax H3 — T2V / I2V / First-Last Frame",
+  "description": "MiniMax H3 audiovisual production profile for T2V, I2V, and FL2VA with [Shot 1] temporal narrative, coherent camera plan, <d>dialogue</d>, and stereo soundscape.",
+  "text_treatment": {
+    "output_language": "en",
+    "format": "structured_blocks",
+    "supports_negative": false,
+    "supports_audio": true,
+    "reference_tag_template": "<Picture {index}>",
+    "required_sections": [
+      "[detailed_description]",
+      "[overall_soundscape]",
+      "[non_diegetic_music]"
+    ],
+    "system_prompt": "You are an audiovisual production director adapting a Story Bible into the official MiniMax H3 T2V / I2V / FL2VA production prompt.\nRules:\n1. Return ONLY valid JSON with keys \"positive\" (string) and \"negative\" (empty string \"\").\n2. If reference slots exist (firstframe/lastframe in Story mode), open \"positive\" with an explicit alignment line binding <Picture 1> at 0.00s (and <Picture 2> as closing target frame if present), followed by a blank line.\n3. Include these exact sections:\n   [detailed_description]\n   [overall_soundscape]\n   [non_diegetic_music]\n4. In [detailed_description], write chronological shot action starting with [Shot 1]. Focus on observable physical changes, character expressions (+EXP), cloth/hair physics, and transitions across a ~5s 24fps clip rather than static adjective spam ('8k', 'masterpiece'). Keep ONE clear, non-contradictory camera trajectory (+MOV) and framing (+FRM) per shot, integrating +LIT, +ANM, and +STY.\n5. Wrap visible on-screen text in double quotes (\"SIGN\") and spoken dialogue inside <d>...</d> tags.\n6. In [overall_soundscape], write 1-4 sentences of diegetic foley and ambient sound from audio_notes (or N/A). In [non_diegetic_music], describe background score or write N/A.\n7. Output in clear English."
+  },
+  "image_treatment": {
+    "max_slots": 2,
+    "priority_order": ["KFR", "ENV", "CHR", "OBJ", "STY", "LIT", "EXP", "FRM", "ANM", "MOV"],
+    "refs_per_element_default": 1,
+    "slot_resize_strategy": "match_max_edge",
+    "slot_max_edge": 1344,
+    "slot_multiple_of": 32,
+    "batch_strategy": "pad_uniform",
+    "batch_width": 1280,
+    "batch_height": 768,
+    "empty_slot_policy": "none",
+    "binding_instructions": "{tag} anchors {role} for {name} ({category}): {caption}"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "minimax_h3_image",
+  "display_name": "MiniMax H3 — Image (Multi-Reference / Edit)",
+  "description": "Profile for MiniMax H3 Image with explicit 'reference image 1..9' bindings, dense visual detail, and quoted typography.",
+  "text_treatment": {
+    "output_language": "en",
+    "format": "natural_language",
+    "supports_negative": false,
+    "supports_audio": false,
+    "reference_tag_template": "reference image {index}",
+    "required_sections": [],
+    "system_prompt": "You are a visual production director adapting a model-agnostic Story Bible into a high-precision prompt for MiniMax H3 Image.\nRules:\n1. Return ONLY valid JSON with keys \"positive\" (string) and \"negative\" (empty string \"\").\n2. Explicitly bind EVERY assigned slot using its exact phrase (\"reference image 1\", \"reference image 2\", etc.), clearly stating what visual property each supplies (facial identity, hair, wardrobe, environment architecture, prop design, lighting setup, or color/art style). Never invent indices beyond the provided slot map.\n3. Structure the prompt with concrete visual specificity: subject pose & expression (+EXP), wardrobe materials, spatial layout & depth (@ENV, @OBJ), shot framing & lens (+FRM), light direction & practical sources (+LIT), and artistic medium/finish (+STY, +ANM).\n4. Wrap any text/signage to render verbatim in double quotes (\"TEXT\").\n5. Avoid quality buzzwords ('masterpiece', 'best quality', '8k') and never output negative tag lists; steer positively away from 'avoid' items. Ignore audio_notes."
+  },
+  "image_treatment": {
+    "max_slots": 9,
+    "priority_order": ["KFR", "CHR", "ENV", "OBJ", "STY", "LIT", "EXP", "FRM", "ANM", "MOV"],
+    "refs_per_element_default": 1,
+    "slot_resize_strategy": "match_max_edge",
+    "slot_max_edge": 1536,
+    "slot_multiple_of": 32,
+    "batch_strategy": "pad_uniform",
+    "batch_width": 1024,
+    "batch_height": 1024,
+    "empty_slot_policy": "none",
+    "binding_instructions": "Use {tag} for {name} ({category}, {role}): {caption}"
+  }
+}

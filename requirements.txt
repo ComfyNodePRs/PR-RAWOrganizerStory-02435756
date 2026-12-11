@@ -1,0 +1,4 @@
+Pillow>=9.5.0
+# Core ComfyUI environment already provides torch, numpy, aiohttp, and transformers.
+# Optional for GGUF local models in NOD-02 (ROS_LLMEnhancer):
+# llama-cpp-python>=0.2.80

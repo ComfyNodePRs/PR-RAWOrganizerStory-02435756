@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "code": "ANM-001",
+  "category": "ANM",
+  "prefix": "+",
+  "alias": "hibrido_pictorico",
+  "name": "Painterly Hybrid Animation",
+  "description": "Stylized cinematic animation featuring expressive subtle facial micro-movements, organic cloth physics in wind and rain, and delicate painterly motion cadence.",
+  "avoid": "stiff robotic motion, lifeless CG mannequin look",
+  "audio_notes": "",
+  "tags": ["stylized", "fluid", "expressive"],
+  "references": [],
+  "created_at": "2026-12-09T15:20:00Z",
+  "updated_at": "2026-12-09T15:20:00Z"
+}

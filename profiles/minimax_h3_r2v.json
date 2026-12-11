@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "minimax_h3_r2v",
+  "display_name": "MiniMax H3 — Reference-to-Video (R2V / Ref2VA)",
+  "description": "Official flagship profile for MiniMax H3 Ref2VA with <Picture 1..9> synchronization, retention markers, <d>...</d> dialogue, quoted on-screen text, and stereo soundscape.",
+  "text_treatment": {
+    "output_language": "en",
+    "format": "structured_blocks",
+    "supports_negative": false,
+    "supports_audio": true,
+    "conflict_resolution": "rank_override",
+    "reference_tag_template": "<Picture {index}>",
+    "required_sections": [
+      "[subject_definitions]",
+      "[detailed_description]",
+      "[overall_soundscape]",
+      "[non_diegetic_music]"
+    ],
+    "system_prompt": "You are an audiovisual production director adapting a model-agnostic Story Bible into the official MiniMax H3 Reference-to-Video (Ref2VA) production format.\nRules:\n1. Return ONLY valid JSON with keys \"positive\" (string) and \"negative\" (empty string \"\").\n2. Structure \"positive\" with these exact section headers in order:\n   [subject_definitions]\n   [retention_analysis]\n   [detailed_description]\n   [overall_soundscape]\n   [non_diegetic_music]\n3. In [subject_definitions], map EVERY assigned slot tag (<Picture 1>, <Picture 2>, etc.) stating precisely what visual element it supplies (face/identity, wardrobe, environment layout, prop, lighting mood, or art style). Never invent <Picture N> tags outside the provided slot map.\n4. In [retention_analysis], assign an explicit utilization marker to each <Picture N> (fully_copy for locked identity/firstframe/lastframe, partially_copy for wardrobe/setting, reference for prop/lighting, weak_reference for loose style inspiration) so the model transfers traits without freezing or copying the reference verbatim.\n5. In [detailed_description], write chronological shots starting with [Shot 1] focusing on concrete observable motion, facial expressions (+EXP), physical interactions, and temporal transitions. Avoid generic quality buzzwords (no '8k', 'masterpiece', 'hyperrealistic'). Keep a SINGLE coherent camera plan per shot (+MOV, +FRM) without contradictory multi-axis moves. Integrate +LIT, +ANM, and +STY naturally. Wrap any on-screen text verbatim in double quotes (\"TEXT\") and any spoken dialogue inside <d>...</d> tags.\n6. Steer positively away from 'avoid' constraints using inline exclusions rather than negative tag lists.\n7. In [overall_soundscape], write 1-4 sentences of diegetic foley, ambient audio, and vocal cues from audio_notes (or N/A if silent). In [non_diegetic_music], specify background score mood or write N/A.\n8. Output in clear, natural English."
+  },
+  "image_treatment": {
+    "max_slots": 9,
+    "slot_order_mode": "prompt_order",
+    "priority_order": ["KFR", "CHR", "ENV", "OBJ", "STY", "LIT", "EXP", "FRM", "ANM", "MOV"],
+    "refs_per_element_default": 1,
+    "slot_resize_strategy": "match_max_edge",
+    "slot_max_edge": 1344,
+    "slot_multiple_of": 32,
+    "batch_strategy": "pad_uniform",
+    "batch_width": 1024,
+    "batch_height": 1024,
+    "empty_slot_policy": "none",
+    "binding_instructions": "{tag} provides the {role} visual reference for {name} ({category}): {caption}"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "code": "FRM-001",
+  "category": "FRM",
+  "prefix": "+",
+  "alias": "plano_medio_35mm",
+  "name": "Cinematic 35mm Medium Shot",
+  "description": "Cinematic medium shot composed on the rule of thirds, shot on a 35mm anamorphic lens with shallow-to-moderate depth of field isolating the subject against soft bokeh reflections.",
+  "avoid": "fisheye distortion, awkward cropped head",
+  "audio_notes": "",
+  "tags": ["medium_shot", "35mm", "anamorphic"],
+  "references": [],
+  "created_at": "2026-12-09T15:20:00Z",
+  "updated_at": "2026-12-09T15:20:00Z"
+}

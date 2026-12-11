@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "sdxl_illustrious",
+  "display_name": "Illustrious XL / ILXL (Danbooru Tags)",
+  "description": "Illustrious XL profile with ordered pure Danbooru tags (subject count -> character -> outfit/pose -> setting -> masterpiece/very aesthetic/absurdres anchors).",
+  "text_treatment": {
+    "output_language": "en",
+    "format": "tag_based",
+    "supports_negative": true,
+    "supports_audio": false,
+    "reference_tag_template": "",
+    "required_sections": [],
+    "system_prompt": "You are an expert prompt engineer for Illustrious XL (ILXL) models.\nRules:\n1. Return ONLY valid JSON with keys \"positive\" (string) and \"negative\" (string).\n2. Use pure Danbooru-style comma-separated tags ordered logically: [character count (e.g., 1girl, 1boy, solo)] -> [appearance, eyes, hair, outfit (@CHR)] -> [expression (+EXP) & pose/action] -> [props (@OBJ)] -> [background & lighting (@ENV, +LIT, +FRM)] -> [style (+STY, +ANM)] -> [quality anchors at the end: masterpiece, best quality, very aesthetic, absurdres].\n3. NEVER include Pony tags ('score_9', 'score_8_up', 'rating_safe', 'source_anime') as they degrade Illustrious outputs.\n4. Use (tag:1.15) weights sparingly on key visual traits.\n5. In \"negative\", merge 'avoid' hints with clean Illustrious exclusions: lowres, worst quality, low quality, bad anatomy, bad proportions, signature, watermark, patreon, artist name, twitter username, blurry."
+  },
+  "image_treatment": {
+    "max_slots": 4,
+    "priority_order": ["CHR", "STY", "ENV", "OBJ", "KFR", "LIT", "EXP", "FRM", "ANM", "MOV"],
+    "refs_per_element_default": 1,
+    "slot_resize_strategy": "crop_uniform",
+    "slot_max_edge": 1024,
+    "slot_multiple_of": 8,
+    "batch_strategy": "crop_uniform",
+    "batch_width": 512,
+    "batch_height": 512,
+    "empty_slot_policy": "none",
+    "binding_instructions": "IP-Adapter reference for {name} ({role}): {caption}"
+  }
+}

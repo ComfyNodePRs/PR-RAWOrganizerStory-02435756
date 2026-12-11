@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "code": "OBJ-001",
+  "category": "OBJ",
+  "prefix": "@",
+  "alias": "reloj_laton",
+  "name": "Brass Compass Watch",
+  "description": "Antique weathered brass pocket compass-watch with intricate astronomical engravings on the lid and an inner needle emitting a faint pale blue glow.",
+  "avoid": "shiny new plastic, digital LED display",
+  "audio_notes": "slow resonant metallic ticking",
+  "tags": ["artifact", "prop", "brass"],
+  "references": [],
+  "created_at": "2026-12-09T15:20:00Z",
+  "updated_at": "2026-12-09T15:20:00Z"
+}

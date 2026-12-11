@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "code": "KFR-001",
+  "category": "KFR",
+  "prefix": "@",
+  "alias": "escena_01_llegada",
+  "name": "Scene 01 — Alleyway Arrival",
+  "description": "Shot transition from Aria entering around the neon-lit corner until stopping to inspect the compass watch under the rain.",
+  "avoid": "",
+  "audio_notes": "footsteps stopping in a puddle, steady rain",
+  "tags": ["scene_01", "video", "start_end"],
+  "references": [],
+  "created_at": "2026-12-09T18:10:00Z",
+  "updated_at": "2026-12-09T18:10:00Z"
+}

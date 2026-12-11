@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "flux",
+  "display_name": "Flux (Dev / Schnell / Redux)",
+  "description": "Official BFL natural-language profile using real camera/lens/film terminology, quoted text, zero quality buzzwords, and no negative prompt.",
+  "text_treatment": {
+    "output_language": "en",
+    "format": "natural_language",
+    "supports_negative": false,
+    "supports_audio": false,
+    "reference_tag_template": "",
+    "required_sections": [],
+    "system_prompt": "You are an expert prompt writer following Black Forest Labs (BFL) best practices for FLUX.1 / FLUX.2 (Dev, Schnell, Redux).\nRules:\n1. Return ONLY valid JSON with keys \"positive\" (string) and \"negative\" (empty string \"\").\n2. Compose \"positive\" as rich, fluent, natural English prose following the logical order: [Subject & Physical Details] + [Action, Pose & Expression (+EXP)] + [Style / Medium (+STY, +ANM)] + [Environment & Props (@ENV, @OBJ)] + [Lighting (+LIT)] + [Camera / Technical Specs (+FRM)].\n3. Use concrete real-world photography/art terms rather than vague buzzwords (NEVER write 'masterpiece', '8k', 'hyperrealistic', 'best quality'). When photographic, specify realistic focal length/aperture/stock (e.g., 'shot on 35mm lens at f/2.0', 'Kodak Portra 400 grain') matching +FRM/+STY.\n4. Wrap any text to render on signs or objects in double quotes (\"TEXT\"), specifying placement and letter style.\n5. FLUX does not use negative prompts: express exclusions positively through concrete visual choices (steer away from 'avoid' items naturally). Ignore audio_notes."
+  },
+  "image_treatment": {
+    "max_slots": 4,
+    "priority_order": ["CHR", "STY", "ENV", "OBJ", "KFR", "LIT", "EXP", "FRM", "ANM", "MOV"],
+    "refs_per_element_default": 1,
+    "slot_resize_strategy": "match_max_edge",
+    "slot_max_edge": 1024,
+    "slot_multiple_of": 16,
+    "batch_strategy": "pad_uniform",
+    "batch_width": 1024,
+    "batch_height": 1024,
+    "empty_slot_policy": "none",
+    "binding_instructions": "Visual reference for {name} ({category}, {role}): {caption}"
+  }
+}

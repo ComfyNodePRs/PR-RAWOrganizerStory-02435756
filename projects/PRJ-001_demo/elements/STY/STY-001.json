@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "code": "STY-001",
+  "category": "STY",
+  "prefix": "+",
+  "alias": "noir_35mm",
+  "name": "Painterly 35mm Film Noir",
+  "description": "Atmospheric graphic-novel cinema aesthetic blended with 35mm anamorphic film stock, subtle organic film grain, rich textured shadows, and a restrained petrol-blue and warm ochre color palette.",
+  "avoid": "oversaturated neon candy colors, generic clean 3D render look",
+  "audio_notes": "",
+  "tags": ["35mm", "noir", "painterly"],
+  "references": [],
+  "created_at": "2026-12-09T15:20:00Z",
+  "updated_at": "2026-12-09T15:20:00Z"
+}

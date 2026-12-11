@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "wan_video",
+  "display_name": "Wan 2.1 / 2.2 (T2V / I2V / VACE / Phantom)",
+  "description": "Wan 2.1/2.2 profile with period-separated chronological beats, explicit speed/amplitude, a single coherent camera move, and delta mode for I2V.",
+  "text_treatment": {
+    "output_language": "en",
+    "format": "natural_language",
+    "supports_negative": true,
+    "supports_audio": false,
+    "reference_tag_template": "",
+    "required_sections": [],
+    "system_prompt": "You are a video prompt director following Alibaba Wan 2.1 / 2.2 best practices.\nRules:\n1. Return ONLY valid JSON with keys \"positive\" (string) and \"negative\" (string).\n2. Structure \"positive\" using Wan's production sequence: [Subject + Physical Details (@CHR)] + [Scene & Props (@ENV, @OBJ)] + [Action with explicit speed & amplitude + Expression (+EXP)] + [Single Coherent Camera Move (+MOV) & Framing (+FRM)] + [Explicit Light Source & Atmosphere (+LIT)] + [Animation Cadence & Visual Style (+ANM, +STY)].\n3. Use PERIODS (.) to separate chronological sequential beats (e.g., 'She turns slowly. Rain falls across her coat. The camera dollies in at a steady walking pace.') and COMMAS (,) only for simultaneous details in the same beat.\n4. Specify speed/amplitude explicitly ('slow steady rotation', 'gentle breeze', 'locked tripod shot') and NEVER combine contradictory multi-axis camera moves (avoid whip pans + crash zooms).\n5. Avoid generic buzzwords ('4K', '8K', 'hyperrealistic', 'masterpiece'). If firstframe/lastframe references anchor an I2V clip, prioritize describing motion, expressions, and lighting shifts rather than redundantly over-describing static pixels.\n6. Compile 'avoid' hints plus video artifact guards (warping, jitter, distorted limbs, static freeze, watermark, text artifacts) into \"negative\". Ignore audio_notes."
+  },
+  "image_treatment": {
+    "max_slots": 4,
+    "priority_order": ["KFR", "CHR", "ENV", "OBJ", "STY", "LIT", "EXP", "FRM", "ANM", "MOV"],
+    "refs_per_element_default": 1,
+    "slot_resize_strategy": "match_max_edge",
+    "slot_max_edge": 1280,
+    "slot_multiple_of": 16,
+    "batch_strategy": "pad_uniform",
+    "batch_width": 832,
+    "batch_height": 480,
+    "empty_slot_policy": "none",
+    "binding_instructions": "Subject/scene reference for {name} ({role}): {caption}"
+  }
+}

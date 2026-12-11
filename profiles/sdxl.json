@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "sdxl",
+  "display_name": "SDXL Base / Realism (CLIP-L + CLIP-G)",
+  "description": "Structured profile for standard SDXL (not Pony/Illustrious) with visually weighted descriptive phrases and clean negative prompt.",
+  "text_treatment": {
+    "output_language": "en",
+    "format": "tag_based",
+    "supports_negative": true,
+    "supports_audio": false,
+    "reference_tag_template": "",
+    "required_sections": [],
+    "system_prompt": "You are an expert SDXL prompt engineer targeting standard dual-encoder CLIP-L/CLIP-G SDXL checkpoints (not Pony or Illustrious).\nRules:\n1. Return ONLY valid JSON with keys \"positive\" (string) and \"negative\" (string).\n2. Order \"positive\" in high-signal comma-separated visual phrases from most structural to atmospheric: [shot framing & lens (+FRM)] -> [main subject, physical features & expression (@CHR, +EXP)] -> [action & props (@OBJ)] -> [environment (@ENV)] -> [lighting (+LIT)] -> [art medium & color aesthetic (+STY, +ANM)]. Use subtle weighting (phrase:1.15) only on critical traits.\n3. Do NOT inject Pony 'score_9' or 'rating_safe' tags.\n4. In \"negative\", compile all 'avoid' hints plus clean artifact prevention (lowres, blurry, bad anatomy, watermark, signature, jpeg artifacts). Ignore audio_notes."
+  },
+  "image_treatment": {
+    "max_slots": 4,
+    "priority_order": ["CHR", "STY", "ENV", "OBJ", "KFR", "LIT", "EXP", "FRM", "ANM", "MOV"],
+    "refs_per_element_default": 1,
+    "slot_resize_strategy": "crop_uniform",
+    "slot_max_edge": 1024,
+    "slot_multiple_of": 8,
+    "batch_strategy": "crop_uniform",
+    "batch_width": 512,
+    "batch_height": 512,
+    "empty_slot_policy": "none",
+    "binding_instructions": "IP-Adapter/ControlNet reference for {name} ({role}): {caption}"
+  }
+}

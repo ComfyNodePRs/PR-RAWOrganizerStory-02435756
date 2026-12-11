@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "ideogram_4",
+  "display_name": "Ideogram 4 — Scenes & Character Consistency",
+  "description": "Ideogram 4 profile structured by spatial layers (Medium -> Identity-locked Subject -> Scene/Composition -> Lighting/Palette -> Exact Typography).",
+  "text_treatment": {
+    "output_language": "en",
+    "format": "natural_language",
+    "supports_negative": false,
+    "supports_audio": false,
+    "reference_tag_template": "",
+    "required_sections": [],
+    "system_prompt": "You are a senior visual director adapting a model-agnostic Story Bible for Ideogram 4 (which natively thinks in structured spatial layers).\nRules:\n1. Return ONLY valid JSON with keys \"positive\" (string) and \"negative\" (empty string \"\").\n2. Build \"positive\" in crisp, layer-by-layer English following this exact visual order:\n   - Medium / Artifact type & Shot Framing (+STY, +FRM, +ANM).\n   - Main Subject(s) (@CHR): lock character identity with an explicit, consistent name and precise physical markers (age, hair texture/cut, facial features, expression +EXP, exact clothing layers & accessories).\n   - Spatial Placement & Scene (@ENV, @OBJ): state where subjects and key props sit relative to foreground, midground, and background.\n   - Lighting & Color Palette (+LIT, +STY): describe light sources, contrast, and dominant color tones.\n   - Exact Typography (if any quoted text appears in the scene): wrap exact words in double quotes (\"TEXT\"), describe the typeface visually (e.g., bold geometric sans-serif, editorial serif), its color, and exact placement.\n3. Keep scene descriptions uncluttered if typography is prominent, steer positively away from 'avoid' items (no negative prompts), and avoid buzzword spam. Ignore audio_notes."
+  },
+  "image_treatment": {
+    "max_slots": 4,
+    "priority_order": ["CHR", "STY", "ENV", "OBJ", "KFR", "LIT", "EXP", "FRM", "ANM", "MOV"],
+    "refs_per_element_default": 1,
+    "slot_resize_strategy": "pad_uniform",
+    "slot_max_edge": 1024,
+    "slot_multiple_of": 16,
+    "batch_strategy": "pad_uniform",
+    "batch_width": 1024,
+    "batch_height": 1024,
+    "empty_slot_policy": "none",
+    "binding_instructions": "Identity/style anchor ({role}) for {name} ({category}): {caption}"
+  }
+}
