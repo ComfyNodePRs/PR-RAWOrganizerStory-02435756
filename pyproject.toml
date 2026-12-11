@@ -1,14 +1,18 @@
 [project]
 name = "raw-organizer-story"
 description = "ComfyUI Story Bible & Local LLM Orchestrator: manage pure model-agnostic JSON libraries (CHR, ENV, OBJ, LIT, ANM, MOV, FRM, STY) with @/+ autocomplete, local LLM dual-treatment profiles (MiniMax H3, Flux, SDXL, Wan), and universal CLIP + 1..9 reference routing."
-version = "0.6.0"
-license = { text = "MIT" }
+version = "1.1.0"
+license = { file = "LICENSE" }
 dependencies = ["Pillow>=9.5.0"]
 
 [project.optional-dependencies]
 gguf = ["llama-cpp-python>=0.2.80"]
 
+[project.urls]
+Repository = "https://github.com/zze1l/RAWOrganizerStory"
+
 [tool.comfy]
+# Must match your exact @PublisherId created on https://registry.comfy.org
 PublisherId = "raworganizerstory"
 DisplayName = "RawOrganizerStory"
-Icon = ""
+# Icon = "https://raw.githubusercontent.com/zze1l/RAWOrganizerStory/main/docs/images/icon.png"
