@@ -331,18 +331,24 @@ function hookStoryHubProjectSync(node) {
   };
 }
 
-function syncProjectDropdowns(projectIds, activeId = null) {
+function syncProjectDropdowns(projectIds, activeId = null, { selectActive = false, targetNode = null } = {}) {
   for (const node of getStoryHubNodes()) {
     const w = node.widgets?.find((item) => item.name === "project_id");
     if (!w) continue;
+    const prevValue = w.value;
     if (Array.isArray(projectIds) && projectIds.length) {
       w.options = w.options || {};
       w.options.values = [...projectIds];
-      if (activeId && projectIds.includes(activeId) && !projectIds.includes(w.value)) {
+      const isTarget = !targetNode || targetNode === node;
+      if (activeId && projectIds.includes(activeId) && ((selectActive && isTarget) || !projectIds.includes(w.value))) {
         w.value = activeId;
       } else if (!projectIds.includes(w.value)) {
         w.value = projectIds[0];
       }
+    }
+    if (w.value !== prevValue) {
+      node.onWidgetChanged?.(w.name, w.value, prevValue, w);
+      node.setDirtyCanvas?.(true, true);
     }
     syncStoryModeDropdown(node, { forceRefresh: true });
   }
@@ -429,9 +435,12 @@ function buildStoryManagerOptions(node = null) {
   return {
     initialProjectId: node ? getProjectIdFromNode(node) : getDefaultActiveProjectId(),
     getClipHint: () => getConnectedClipHint(node),
-    onProjectsChanged: (ids, activeId) => {
+    onProjectsChanged: (ids, activeId, meta = {}) => {
       invalidateElementsCache();
-      syncProjectDropdowns(ids, activeId);
+      syncProjectDropdowns(ids, activeId, {
+        selectActive: Boolean(meta?.selectActive),
+        targetNode: node,
+      });
     },
     onElementsChanged: notifyAllElementsChanged,
   };

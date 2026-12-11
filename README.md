@@ -2,6 +2,18 @@
 
 **RawOrganizerStory** is a ComfyUI custom-node suite and interactive Story Bible workspace designed to organize characters, environments, props, story keyframes, lighting, framing, motion, expressions, and art styles in **100% model-agnostic JSON libraries**, reference them in any prompt with `@` and `+`, and automatically compile model-native prompts + synchronized visual reference slots (`ref_image_1..9`) using your local ComfyUI `Load CLIP` (e.g., Qwen3.5) or local HuggingFace / GGUF models.
 
+![3-Node Workflow Pipeline in ComfyUI](docs/images/workflow_3_node_pipeline.jpg)
+*Full 3-node pipeline (`ROS Story Hub` → `ROS Local LLM Enhancer` → `ROS Model Bridge`) driving MiniMax H3 Image Conditioning with synchronized `ref_image_1..9` slots.*
+
+---
+
+## Interface Showcase
+
+| Story Raw Manager (`UI-02`) | Live `@` / `+` Autocomplete (`UI-01`, `UI-03`) | `/` Story Raw Dial (`UI-05`) |
+| :---: | :---: | :---: |
+| ![Story Raw Manager UI-02](docs/images/story_raw_manager.jpg) | ![ROS Story Hub Autocomplete](docs/images/story_hub_autocomplete.jpg) | ![Story Raw Dial Radial Menu](docs/images/story_raw_dial.jpg) |
+| Manage all 10 categories in a 3D Cover Flow, attach & analyze visual references (`🔍 Analyze`), and import/export `.ros-project.zip` bundles. | Color-coded `@` entities and `+` modifiers directly inside `ROS Story Hub` with thumbnail preview popups. | Press `/` in any supported prompt box to insert entities or modifiers in two keystrokes (`1–9, 0`). |
+
 ---
 
 ## Core Philosophy

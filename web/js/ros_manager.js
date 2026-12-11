@@ -625,7 +625,7 @@ export async function openStoryRawManager({
   // =========================================================================
   // DATA REFRESH, LEFT SIDEBAR SUBLIST & DETAIL EDITOR
   // =========================================================================
-  async function refreshProjects(selectId = null) {
+  async function refreshProjects(selectId = null, syncHostSelection = false) {
     state.projects = await listProjects();
     if (selectId && state.projects.some((p) => p.folder_id === selectId)) {
       state.projectId = selectId;
@@ -650,7 +650,8 @@ export async function openStoryRawManager({
     if (onProjectsChanged) {
       onProjectsChanged(
         state.projects.map((p) => p.folder_id),
-        state.projectId
+        state.projectId,
+        { selectActive: syncHostSelection }
       );
     }
   }
@@ -1206,7 +1207,8 @@ export async function openStoryRawManager({
     if (onProjectsChanged) {
       onProjectsChanged(
         state.projects.map((p) => p.folder_id),
-        state.projectId
+        state.projectId,
+        { selectActive: true }
       );
     }
     await refreshElements(null, true);
@@ -1224,7 +1226,7 @@ export async function openStoryRawManager({
         name: newName.trim(),
         description: newDesc !== null ? newDesc.trim() : current.description,
       });
-      await refreshProjects(updated.folder_id);
+      await refreshProjects(updated.folder_id, true);
       setStatus(`Project renamed to: ${updated.name}`);
     } catch (err) {
       setStatus(`Error renaming: ${err.message}`);
@@ -1239,7 +1241,7 @@ export async function openStoryRawManager({
     try {
       setStatus(`Duplicating ${current.code}...`);
       const cloned = await duplicateProject(state.projectId, dupName.trim());
-      await refreshProjects(cloned.folder_id);
+      await refreshProjects(cloned.folder_id, true);
       await refreshElements(null, true);
       setStatus(`✓ Project duplicated: ${cloned.code} · ${cloned.name}`);
     } catch (err) {
@@ -1272,7 +1274,7 @@ export async function openStoryRawManager({
     const desc = prompt("Brief description (optional):") || "";
     try {
       const prj = await createProject(name.trim(), desc.trim());
-      await refreshProjects(prj.folder_id);
+      await refreshProjects(prj.folder_id, true);
       await refreshElements(null, true);
       setStatus(`Project created: ${prj.code} (${prj.name})`);
     } catch (err) {
@@ -1339,8 +1341,8 @@ export async function openStoryRawManager({
           <div>
             <label class="ros-label">Import type</label>
             <select id="imp-kind" class="ros-select" style="width:100%;">
+              <option value="project_zip" selected>Full project (.ros-project.zip)</option>
               <option value="element_file">Element file (.json or .ros.zip) into current project</option>
-              <option value="project_zip">Full project (.ros-project.zip)</option>
               <option value="element_json_text">Paste element JSON</option>
             </select>
           </div>
@@ -1399,7 +1401,7 @@ export async function openStoryRawManager({
           const rep = await importProjectZipFile(file, policy);
           const newPid = rep.project?.folder_id;
           setStatus(`Project imported: ${rep.project?.code} (${rep.imported_count} elements)`);
-          await refreshProjects(newPid);
+          await refreshProjects(newPid, true);
           await refreshElements(null, true);
         }
         imp.remove();
